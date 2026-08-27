@@ -1,0 +1,21 @@
+# A1 -- faithful reproduction of Smart Turn v3.2.
+# Deliberately uses the REFERENCE split strategy (uniform random, no grouping) and
+# the reference's per-batch pos_weight, so that A1 reproduces published behaviour.
+# The grouped-split variant is a1_reference_grouped.yaml; the difference between
+# the two IS the leakage measurement.
+run_name: a1_reference
+head: reference
+context_seconds: 8.0
+train_cache: data/cache/train
+split_strategy: random
+val_fraction: 0.1
+learning_rate: 5.0e-5
+num_epochs: 4
+batch_size: 64
+grad_accum: 6
+warmup_ratio: 0.2
+weight_decay: 0.01
+pos_weight_mode: per_batch
+seed: 42
+eval_every: 500
+select_metric: f1

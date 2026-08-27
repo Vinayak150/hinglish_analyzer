@@ -1,0 +1,115 @@
+{
+  "_provenance": {
+    "status": "RECOVERED",
+    "source": "Colab experiment notebooks (Untitled0.ipynb, Untitled0_1.ipynb), recorded cell outputs",
+    "recovered_on": "2026-08-26",
+    "why": [
+      "The Colab runtime that produced these numbers expired. The results/ and",
+      "output/ directories, the feature caches and the validation_predictions.parquet",
+      "files no longer exist. The numbers below were transcribed from the notebooks'",
+      "saved cell outputs, which are the only surviving record.",
+      "They are reproducible only by re-running training; nothing in this repository",
+      "recomputes them, and no test asserts them."
+    ],
+    "verification": "NOT independently re-verified in this repository. Treat as a record of past runs, not as a claim this code reproduces today."
+  },
+
+  "corpus": {
+    "dataset": "pipecat-ai/smart-turn-data-v3.2-train",
+    "development_sample": 62500,
+    "sampling": "deterministic stratified (training/sampling.py), manifest results/dev_sampling_62500/dev_manifest.csv",
+    "split_strategy": "random",
+    "note": "split_strategy=random reproduces the reference. The grouped/cluster split that measures leakage was configured (configs/a1_reference_grouped.yaml) but the comparison is not in the recovered record."
+  },
+
+  "final_model": {
+    "name": "A1 reference",
+    "head": "reference",
+    "context_seconds": 8.0,
+    "checkpoint": "output/a1_ctx8_seed43_62500/best.pt",
+    "checkpoint_size_mb": 30.544,
+    "three_seed_mean_f1": 0.7517024456366487,
+    "f1_by_seed": {
+      "42": 0.7532991771464058,
+      "43": 0.7592676653048872,
+      "44": 0.7425404944586531
+    },
+    "seed_42_detail": {
+      "accuracy": 0.74576,
+      "f1": 0.7532991771464058,
+      "false_interruption_rate": 0.28957406230133503,
+      "unnecessary_wait_rate": 0.2184278350515464,
+      "threshold": 0.5
+    }
+  },
+
+  "calibration": {
+    "method": "temperature scaling, fitted on validation",
+    "temperature": 0.9271471929327122,
+    "nll_before": 0.5059121886225275,
+    "nll_after": 0.505256902852217,
+    "ece_before": 0.018795497214198112,
+    "ece_after": 0.018289140682514086,
+    "brier_before": 0.16836007688234333,
+    "brier_after": 0.16839158482497435,
+    "reading": "Temperature is very close to 1.0 and ECE barely moves. The model was already near-calibrated; temperature scaling is close to a no-op here and is not what produces the cascade result."
+  },
+
+  "cascade": {
+    "mechanism": "four separately trained context-specific checkpoints, evaluated cheapest-first",
+    "contexts": [2, 4, 6, 8],
+    "requires_one_checkpoint_per_context": true,
+    "policy": "band b -> escalate while (0.5 - b) < p < (0.5 + b); longest context always accepts; decide at p > 0.5",
+    "primary_band": 0.07,
+    "best_f1_band": 0.08,
+    "primary_operating_point": {
+      "band": 0.07,
+      "f1": 0.755411,
+      "accuracy": 0.74688,
+      "false_interruption_rate": 0.292753,
+      "unnecessary_wait_rate": 0.212951,
+      "mean_context_seconds": 2.58848,
+      "escalate_2_to_4": 0.144,
+      "escalate_4_to_6": 0.08976,
+      "escalate_6_to_8": 0.06048
+    },
+    "baseline_always_8s": {
+      "f1": 0.7532991771464058,
+      "accuracy": 0.74576,
+      "false_interruption_rate": 0.28957406230133503,
+      "unnecessary_wait_rate": 0.2184278350515464,
+      "mean_context_seconds": 8.0
+    },
+    "caveat": "The four per-context checkpoints and their validation_predictions.parquet files no longer exist (the notebook's own existence check reports them missing). The cascade cannot be re-run or re-verified from this repository without retraining all four."
+  },
+
+  "baselines_and_rejected": {
+    "a0_vad_baseline": {"f1": 0.5255062208268965, "accuracy": 0.54296, "false_interruption_rate": 0.4251673699907986, "status": "baseline"},
+    "a2_dw_temporal": {"f1": 0.7118544600938969, "status": "rejected"},
+    "a2_gru": {"f1": 0.7480603132777046, "status": "rejected"},
+    "a2_tail_weighted": {"f1": 0.7304663840096912, "status": "rejected"},
+    "a3_multitask": {"f1": 0.6750492349643994, "status": "rejected"},
+    "a4_acoustic_fusion": {"f1": 0.7331503507166819, "accuracy": 0.72, "false_interruption_rate": 0.3337571519389701, "status": "rejected"},
+    "a1_robust_natural_weight_1.5": {"f1": 0.553, "accuracy": 0.50672, "false_interruption_rate": 0.599491, "status": "rejected"},
+    "hysteresis_context_replay": {"f1": 0.748422, "status": "rejected"}
+  },
+
+  "robustness": {
+    "natural_accuracy": 0.6008810572687224,
+    "synthetic_accuracy": 0.7759530791788857,
+    "accuracy_gap_percentage_points": 17.51,
+    "reading": "The corpus is ~82% TTS. Accuracy on natural speech is 17.5 points below synthetic. Any claim about real conversational speech rests on the smaller natural slice, not on the headline number."
+  },
+
+  "deployment": {
+    "onnx_fp32_8s_size_mb": 30.52,
+    "onnx_int8_8s_size_mb": 8.21,
+    "static_int8_quantization": "not completed; the Colab kernel restarted during ONNX Runtime calibration",
+    "dynamic_int8_quantization": "completed"
+  },
+
+  "not_measurable_from_this_corpus": [
+    "endpoint delay against a ground-truth moment of speech completion (segment-level labels only)",
+    "Hinglish / code-switching performance (no Hinglish label, no code-switch annotation, no transcripts)"
+  ]
+}

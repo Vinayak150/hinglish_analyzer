@@ -1,0 +1,19 @@
+# A1b -- identical to A1 except the split. Any validation-metric gap between
+# a1_reference and a1_reference_grouped is evidence of leakage in the random split.
+run_name: a1_reference_grouped
+head: reference
+context_seconds: 8.0
+train_cache: data/cache/train
+split_strategy: grouped
+group_key: cluster
+val_fraction: 0.1
+learning_rate: 5.0e-5
+num_epochs: 4
+batch_size: 64
+grad_accum: 6
+warmup_ratio: 0.2
+weight_decay: 0.01
+pos_weight_mode: per_batch
+seed: 42
+eval_every: 500
+select_metric: f1

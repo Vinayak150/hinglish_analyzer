@@ -1,0 +1,16 @@
+# A2 -- temporal module candidate: tail_weighted. Matched budget, identical everything else.
+run_name: a2_tail_weighted
+head: tail_weighted
+context_seconds: 8.0
+train_cache: data/cache/train
+split_strategy: grouped
+group_key: cluster
+learning_rate: 5.0e-5
+num_epochs: 4
+batch_size: 64
+grad_accum: 6
+warmup_ratio: 0.2
+weight_decay: 0.01
+pos_weight_mode: none
+seed: 42
+eval_every: 500

@@ -1,0 +1,19 @@
+# Minimal install to run demo.py (and tests/test_feature_parity.py,
+# tests/test_audio_intake.py, tests/test_runtime_and_cascade.py).
+#
+# This deliberately excludes datasets/duckdb/pyarrow/onnxruntime, which are only
+# needed to build the feature cache, read corpus metadata, or export ONNX.
+# On a CPU-only Colab this is the difference between a ~2 minute install and a
+# much longer one.
+
+torch>=2.5
+transformers>=4.48
+numpy>=1.26
+
+librosa>=0.10
+soundfile>=0.12
+soxr>=0.3
+
+gradio>=4.44
+
+pytest>=8.0

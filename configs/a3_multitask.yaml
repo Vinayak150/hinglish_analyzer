@@ -1,0 +1,23 @@
+# A3 -- endpoint + masked filler heads.
+# CONFOUND WARNING: filler annotation is missing on ~21% of rows and the NaN mask
+# appears to be a property of the source corpus. Run scripts/audit_data.py first;
+# if midfiller_nan_is_source_determined is true, this run MUST also be evaluated
+# with group_key: dataset (source-held-out) before any gain is believed.
+run_name: a3_multitask
+head: multitask
+context_seconds: 8.0
+train_cache: data/cache/train
+split_strategy: grouped
+group_key: cluster
+learning_rate: 5.0e-5
+num_epochs: 4
+batch_size: 64
+grad_accum: 6
+warmup_ratio: 0.2
+weight_decay: 0.01
+pos_weight_mode: none
+w_endpoint: 1.0
+w_midfiller: 0.2
+w_endfiller: 0.2
+seed: 42
+eval_every: 500

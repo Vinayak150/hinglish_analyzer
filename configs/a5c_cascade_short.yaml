@@ -1,0 +1,18 @@
+# A5c -- the cheap path of the two-context cascade. 2 s context.
+# Measured cost: 14.16 ms vs 58.32 ms for the 8 s model (ONNX int8, 1 thread).
+# Break-even escalation rate is 0.757; above that the cascade is a negative result.
+run_name: a5c_cascade_short
+head: reference
+context_seconds: 2.0
+train_cache: data/cache/train_ctx2
+split_strategy: grouped
+group_key: cluster
+learning_rate: 5.0e-5
+num_epochs: 4
+batch_size: 128
+grad_accum: 3
+warmup_ratio: 0.2
+weight_decay: 0.01
+pos_weight_mode: none
+seed: 42
+eval_every: 500

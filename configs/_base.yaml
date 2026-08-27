@@ -1,0 +1,22 @@
+# Shared defaults. Every experiment config overrides only what it changes, so a
+# diff between two configs is exactly the independent variable of that experiment.
+context_seconds: 8.0
+train_cache: data/cache/train
+val_fraction: 0.1
+split_strategy: grouped
+group_key: cluster        # content clusters; see training/splits.py for why not `dataset`
+learning_rate: 5.0e-5
+num_epochs: 4
+batch_size: 64
+grad_accum: 6             # effective batch 384, matching the reference
+warmup_ratio: 0.2
+weight_decay: 0.01
+pos_weight_mode: none
+w_endpoint: 1.0
+w_midfiller: 0.0
+w_endfiller: 0.0
+seed: 42
+eval_every: 500
+log_every: 50
+num_workers: 4
+select_metric: f1
